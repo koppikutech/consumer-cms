@@ -1,0 +1,260 @@
+{
+    "family": "<FAMILY_NAME>",
+    "taskRoleArn": "<TASK_ROLE_ARN>",
+    "executionRoleArn": "<TASK_EXECUTION_ROLE_ARN>",
+    "networkMode": "awsvpc",
+    "cpu": "256",
+    "memory": "512",
+    "volumes": [
+        {
+            "name": "shared_volume"
+        }
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "containerDefinitions": [
+        {
+            "name": "koppiku-cron",
+            "image": "",
+            "essential": true,
+            "command": ["scheduler"],
+            "mountPoints": [
+                {
+                    "sourceVolume": "shared_volume",
+                    "containerPath": "/var/www/html"
+                }
+            ],
+            "ulimits": [
+                {
+                    "name": "nofile",
+                    "softLimit": 4096,
+                    "hardLimit": 4096
+                }
+            ],
+            "linuxParameters": {
+                "initProcessEnabled": true
+            },
+            "portMappings": [
+                {
+                    "containerPort": 9000
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-create-group": "true",
+                    "awslogs-group": "/ecs/<FAMILY_NAME>-cron/php",
+                    "awslogs-region": "<AWS_REGION>",
+                    "awslogs-stream-prefix": "ecs"
+                }
+            },
+            "environment": [
+                {
+                    "name": "FAMILY",
+                    "value": "<FAMILY_NAME>-cron"
+                }
+            ],
+            "healthCheck": {
+                "retries": 3,
+                "command": [
+                    "CMD-SHELL",
+                    "ps aux | grep 'schedule:work' | grep -v grep || exit 1"
+                ],
+                "timeout": 10,
+                "interval": 60,
+                "startPeriod": 120
+            },
+            "secrets": [
+                {
+                    "name": "APP_NAME",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/APP_NAME"
+                },
+                {
+                    "name": "APP_ENV",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/APP_ENV"
+                },
+                {
+                    "name": "APP_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/APP_KEY"
+                },
+                {
+                    "name": "APP_DEBUG",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/APP_DEBUG"
+                },
+                {
+                    "name": "APP_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/APP_URL"
+                },
+                {
+                    "name": "SITE_RESTRICTED",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/SITE_RESTRICTED"
+                },
+                {
+                    "name": "SITE_RESTRICTION_TYPE",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/SITE_RESTRICTION_TYPE"
+                },
+                {
+                    "name": "SITE_RESTRICTION_VAR",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/SITE_RESTRICTION_VAR"
+                },
+                {
+                    "name": "SITE_RESTRICTION_PASSWORD",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/SITE_RESTRICTION_PASSWORD"
+                },
+                {
+                    "name": "LOG_CHANNEL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/LOG_CHANNEL"
+                },
+                {
+                    "name": "DB_CONNECTION",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/DB_CONNECTION"
+                },
+                {
+                    "name": "DB_HOST",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/DB_HOST"
+                },
+                {
+                    "name": "DB_PORT",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/DB_PORT"
+                },
+                {
+                    "name": "DB_DATABASE",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/DB_DATABASE"
+                },
+                {
+                    "name": "DB_USERNAME",
+                    "valueFrom": "arn:aws:secretsmanager:<AWS_REGION>:<AWS_ACCOUNT_ID>:secret:<DB_SECRET_NAME>:username::"
+                },
+                {
+                    "name": "DB_PASSWORD",
+                    "valueFrom": "arn:aws:secretsmanager:<AWS_REGION>:<AWS_ACCOUNT_ID>:secret:<DB_SECRET_NAME>:password::"
+                },
+                {
+                    "name": "JWT_SECRET",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/JWT_SECRET"
+                },
+                {
+                    "name": "ZEONIQ_SUBSCRIPTION_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_SUBSCRIPTION_ID"
+                },
+                {
+                    "name": "ZEONIQ_WEBHOOK_TOKEN",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_WEBHOOK_TOKEN"
+                },
+                {
+                    "name": "ZEONIQ_OPENAPI_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_OPENAPI_URL"
+                },
+                {
+                    "name": "ZEONIQ_OPENAPI_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_OPENAPI_KEY"
+                },
+                {
+                    "name": "ZEONIQ_OPENAPI_MOD_CODE",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_OPENAPI_MOD_CODE"
+                },
+                {
+                    "name": "ZEONIQ_EXTERNAL_ORDER_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_EXTERNAL_ORDER_URL"
+                },
+                {
+                    "name": "ZEONIQ_EXTERNAL_ORDER_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_EXTERNAL_ORDER_KEY"
+                },
+                {
+                    "name": "ZEONIQ_EXTERNAL_ORDER_MOD_CODE",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_EXTERNAL_ORDER_MOD_CODE"
+                },
+                {
+                    "name": "ZEONIQ_MENU_NOTIFY_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_MENU_NOTIFY_URL"
+                },
+                {
+                    "name": "ZEONIQ_MENU_NOTIFY_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_MENU_NOTIFY_KEY"
+                },
+                {
+                    "name": "ZEONIQ_MENU_NOTIFY_MOD_CODE",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/ZEONIQ_MENU_NOTIFY_MOD_CODE"
+                },
+                {
+                    "name": "WHATSAPP_APP_CLIENT_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/WHATSAPP_APP_CLIENT_ID"
+                },
+                {
+                    "name": "WHATSAPP_PHONE_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/WHATSAPP_PHONE_ID"
+                },
+                {
+                    "name": "WHATSAPP_SECRET_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/WHATSAPP_SECRET_ID"
+                },
+                {
+                    "name": "WHATSAPP_TOKEN",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/WHATSAPP_TOKEN"
+                },
+                {
+                    "name": "RAZORPAY_BASE_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/RAZORPAY_BASE_URL"
+                },
+                {
+                    "name": "RAZORPAY_KEY_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/RAZORPAY_KEY_ID"
+                },
+                {
+                    "name": "RAZORPAY_KEY_SECRET",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/RAZORPAY_KEY_SECRET"
+                },
+                {
+                    "name": "AVOCADO_USERNAME",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/AVOCADO_USERNAME"
+                },
+                {
+                    "name": "AVOCADO_PASSWORD",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/AVOCADO_PASSWORD"
+                },
+                {
+                    "name": "AVOCADO_TOKEN",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/<ENV>/AVOCADO_TOKEN"
+                },
+                {
+                    "name": "PINPOINT_ACCESS_KEY_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/PINPOINT_ACCESS_KEY_ID"
+                },
+                {
+                    "name": "PINPOINT_SECRET_ACCESS_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/PINPOINT_SECRET_ACCESS_KEY"
+                },
+                {
+                    "name": "PINPOINT_APPLICATION_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/PINPOINT_APPLICATION_ID"
+                },
+                {
+                    "name": "S3_ACCESS_KEY_ID",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/S3_ACCESS_KEY_ID"
+                },
+                {
+                    "name": "S3_SECRET_ACCESS_KEY",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/S3_SECRET_ACCESS_KEY"
+                },
+                {
+                    "name": "S3_BUCKET",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/S3_BUCKET"
+                },
+                {
+                    "name": "S3_URL",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/S3_URL"
+                },
+                {
+                    "name": "S3_ENDPOINT",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/S3_ENDPOINT"
+                },
+                {
+                    "name": "FILESYSTEM_DISK",
+                    "valueFrom": "arn:aws:ssm:<AWS_REGION>:<AWS_ACCOUNT_ID>:parameter/FILESYSTEM_DISK"
+                }
+            ]
+        }
+    ]
+}

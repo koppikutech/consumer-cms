@@ -1,0 +1,45 @@
+server {
+    listen 8080 default_server;
+    listen [::]:8080 default_server;
+    server_name _;
+
+    root /var/www/html;
+
+    index index.php;
+
+    error_page 404 /index.php;
+
+    add_header X-Content-Type-Options "nosniff";
+    add_header X-Frame-Options "DENY";
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
+    add_header Content-Security-Policy "default-src 'self' https://*.thelaminar.com; script-src 'self' https://*.thelaminar.com https://www.google.com/recaptcha/api.js 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://*.thelaminar.com 'unsafe-inline'; img-src 'self' https://*.thelaminar.com data: https:; font-src 'self' https://*.thelaminar.com https://fonts.googleapis.com data: https:; connect-src 'self' https://*.thelaminar.com" always; upgrade-insecure-requests;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+        gzip_static on;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+
+    location ~* /(storage|cache|logs)/ {
+        deny all;
+    }
+
+    location ~ \.php$ {
+        try_files $uri =404;
+
+        fastcgi_pass koppiku-app:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+
+        fastcgi_buffering off;
+        fastcgi_read_timeout 300;
+    }
+}

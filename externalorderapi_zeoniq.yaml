@@ -1,0 +1,1542 @@
+openapi: 3.0.0
+servers: []
+info:
+  description: This is to allow third party to push order to outlet
+  version: "1.0.0"
+  title: Zeoniq Outlet Order Integration Spec
+  contact:
+    email: open-api-support@zeoniq.com
+tags:
+  - name: Outlet Order API
+    description: API to submit outlet ordering (Zeoniq Endpoint)
+  - name: Menu API
+    description: API to get menu and blocked item (Zeoniq Endpoint)
+  - name: Partner Endpoint for Webhook
+    description: Zeoniq webhooks callback (Partner Endpoint)
+  - name: External Order API
+    description: API to submit outlet ordering (Zeoniq Endpoint)
+paths:
+  /api/externalorder/submitorder:
+    post:
+      tags:
+        - External Order API
+      summary: Submit Order
+      operationId: SubmitOrderV1
+      deprecated: true
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/ExternalOrder'
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutletOrderResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/externalorder/getorder:
+    get:
+      tags:
+        - External Order API
+      summary: Get Order Record by POSId + OrderNo or OrderRefId
+      operationId: GetOrderV1
+      deprecated: true
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+        - in: query
+          name: POSId
+          schema:
+            type: string
+        - in: query
+          name: OrderNo
+          schema:
+            type: string
+        - in: query
+          name: OrderRefId
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalOrder'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/externalorder/updateorderstatus:
+    post:
+      tags:
+        - External Order API
+      summary: Update order status
+      operationId: UpdateOrderStatusV1
+      deprecated: true
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/UpdateOrderStatusRequest'
+      responses:
+        '200':
+          description: Successful
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/outletorder/submitorder:
+    post:
+      tags:
+        - Outlet Order API
+      summary: Submit Order
+      operationId: SubmitOrder
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/OutletOrder'
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutletOrderResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/outletorder/getorder:
+    get:
+      tags:
+        - Outlet Order API
+      summary: Get Order Record by POSId + OrderNo or OrderRefId
+      operationId: GetOrder
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+        - in: query
+          name: POSId
+          schema:
+            type: string
+        - in: query
+          name: OrderNo
+          schema:
+            type: string
+        - in: query
+          name: OrderRefId
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutletOrder'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/outletorder/updateorderstatus:
+    post:
+      tags:
+        - Outlet Order API
+      summary: Update order status
+      operationId: UpdateOrderStatus
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/UpdateOrderStatusRequest'
+      responses:
+        '200':
+          description: Successful
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/outletorder/getmenu:
+    get:
+      tags:
+        - Menu API
+      summary: Get Menu
+      operationId: GetMenu
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+        - in: query
+          name: LocCode
+          description: Zeoniq Outlet/Branch code 分行代码
+          required: true
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderMenuData'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /api/outletorder/getblockeditems:
+    get:
+      tags:
+        - Menu API
+      summary: Get array blocked item code
+      operationId: GetBlockedItems
+      parameters:
+        - name: SubscriptionId
+          in: header
+          required: true
+          description: Zeoniq Subscription Id 商家代码
+          schema: 
+            type: string
+        - name: ModCode
+          in: header
+          required: true
+          description: Module Code
+          schema: 
+            type: string
+        - name: Signature
+          in: header
+          required: true
+          description: SHA256 {api key}{requestBody}
+          schema: 
+            type: string
+        - in: query
+          name: LocCode
+          description: Zeoniq Outlet/Branch code 分行代码
+          required: true
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: Successful
+          content:
+            application/json:
+              schema:
+                description: array of item code
+                type: array
+                items:
+                  type: string
+                
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+  /PushOrderStatus:
+    post:
+      tags:
+        - Partner Endpoint for Webhook
+      summary: Webhook when outlet accepted the order
+      operationId: PushOrderStatus
+      parameters:
+        - name: Authorization
+          in: header
+          description: Basic authorization token (provided by partner)
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/PushOrderStatusRequest'
+      responses:
+        '200':
+          description: Successful
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+  
+  /MenuNotify:
+    post:
+      tags:
+        - Partner Endpoint for Webhook
+      summary: Webhook when outlet publish menu or item blocked
+      operationId: NotifyMenu
+      parameters:
+        - name: Authorization
+          in: header
+          description: Basic authorization token (provided by partner)
+          schema: 
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+             $ref: '#/components/schemas/NotifyChangesRequest'
+      responses:
+        '200':
+          description: Successful
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseMessage'
+                
+components:
+  schemas:
+    ExternalOrderBase:
+      type: object
+      description: Order to be submitted to Zeoniq POS
+      required:
+        - OrderRefId
+        - OrderTime
+        - LocCode
+        - OrderTypeCode
+      properties:
+        OrderRefId:
+          type: string
+          description: External Order Ref Id (Unique)
+          maxLength: 25
+        LocCode:
+          type: string
+          description: Zeoniq Outlet/Branch code 分行代码
+          maxLength: 25
+        OrderTypeCode:
+          type: string
+          maxLength: 1
+          description: > 
+            Zeoniq Order Type Code 
+            
+            * `0` - Takeaway 外带
+          
+            * `1` - Dine In 堂食
+            
+            * `P` - Pickup 自取
+            
+            * `D` - Delivery 外卖
+        SalesMode:
+          type: string
+          maxLength: 1
+          description: > 
+            Sales Mode 
+            
+            * `S` - Sales (Default)
+          
+            * `N` - Non Sales
+        RefNo:
+          type: string
+          description: Reference No
+          maxLength: 25
+        StatusFlag:
+          $ref: '#/components/schemas/OrderStatusFlag'
+        OrderTime:
+          type: string
+          format: date
+          example: '1990-01-01T09:30'
+          description: Store local time or 1990-01-01T09:30Z for UTC 
+        ReqTime:
+          type: string
+          format: date
+          example: '1990-01-01T09:30'
+          description: Pickup/Deliver date time
+        TableNo:
+          type: string
+        GuestCount:
+          type: integer
+          format: int64
+        Cutlery:
+          type: boolean
+        Remarks:
+          type: string
+          description: Order remark
+        POSId:
+          type: string
+          description: GetOrder return Zeoniq POSId 
+          maxLength: 15
+          readOnly: true
+        OrderNo:
+          type: string
+          description: GetOrder return OrderNo
+          maxLength: 25
+          readOnly: true
+        SessionId:
+          type: string
+          description: Session Id
+          maxLength: 50
+        Customer:
+          $ref: '#/components/schemas/Customer'
+        OrderItems:
+          description: pos order detail list
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+            
+    ExternalOrder:
+      description: Order to be submitted to Zeoniq POS
+      allOf:
+      - $ref: '#/components/schemas/ExternalOrderBase'
+      - type: object
+        properties:
+          OrderPayment:
+            $ref: '#/components/schemas/OrderPayment'
+            
+    OutletOrder:
+      description: Order to be submitted to Zeoniq POS
+      allOf:
+      - $ref: '#/components/schemas/ExternalOrderBase'
+      - type: object
+        properties:
+          OrderTotal:
+              $ref: '#/components/schemas/OrderTotal'
+    Customer:
+      type: object
+      properties:
+        CustName:
+          type: string
+          maxLength: 254
+        Address1:
+          type: string
+          maxLength: 50
+        Address2:
+          type: string
+          maxLength: 50
+        Address3:
+          type: string
+          maxLength: 50
+        AddCity:
+          type: string
+          maxLength: 50
+        AddPostal:
+          type: string
+          maxLength: 15
+        CountryCode:
+          type: string
+          description: 3-letters country code
+        StateCode:
+          type: string
+          description: 3-letters state code
+        Email:
+          type: string
+          maxLength: 50
+        MobileNo:
+          type: string
+          maxLength: 15
+        PhoneNo:
+          type: string
+          maxLength: 15
+        ICNo:
+          type: string
+          maxLength: 25
+        PassportNo:
+          type: string
+          maxLength: 25
+        DateOfBirth:
+          type: string
+          format: date
+          example: '1990-01-01'
+        RefNo:
+          type: string
+          maxLength: 25
+        Latitude:
+          type: number
+          format: double
+        Longitude:
+          type: number
+          format: double
+        DistanceKM:
+          type: number
+          format: double
+        Remarks:
+          type: string
+          description: remarks/note to driver
+          maxLength: 254
+    OrderItem:
+      type: object
+      required: 
+        - ItemCode
+        - LineDesc
+        - OrderQty
+        - UnitSellPrice
+        - DiscAmt
+        - NetAmt
+      properties:
+        ItemCode:
+          type: string
+          description: Item Code 商品代码
+          maxLength: 25
+        LineDesc:
+          type: string
+          maxLength: 50
+        OrderQty:
+          type: number
+          format: double
+        UnitSellPrice:
+          type: number
+          format: double
+        DiscAmt:
+          type: number
+          format: double
+          description: Total discount amount
+        DiscountDetails:
+          type: array
+          description: Discount details (optional)
+          items:
+            $ref: '#/components/schemas/DiscountDetail'
+        NetAmt:
+          type: number
+          format: double
+          description: Sales amount after discount (without exclusive tax + charges)
+        TaxAmt:
+          type: number
+          format: double
+          description: Tax amount 税额 (Exclusive)
+        ChargeAmt:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Exclusive)
+        TaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive)
+        ChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive)
+        GrossTaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive) before discount
+        GrossChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive) before discount
+        Remarks:
+          type: string
+          description: Item remark to sent to kitchen. use comma separated for multiple remarks
+        ComboItems:
+          type: array
+          description: combo item list
+          deprecated: true
+          items:
+            $ref: '#/components/schemas/ComboItem'
+        Modifiers:
+          type: array
+          description: ordered item modifier list
+          items:
+            $ref: '#/components/schemas/Modifier'
+    ComboItem:
+      type: object
+      required: 
+        - ItemCode
+        - LineDesc
+        - OrderQty
+        - UnitSellPrice
+        - DiscAmt
+        - NetAmt
+      properties:
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Item Code 商品代码
+        GroupCode:
+          type: string
+          description: Combo Group Code
+        LineDesc:
+          type: string
+          maxLength: 50
+        OrderQty:
+          type: number
+          format: double
+        UnitSellPrice:
+          type: number
+          format: double
+        DiscAmt:
+          type: number
+          format: double
+          description: Discount amount
+        DiscountDetails:
+          type: array
+          description: Discount details (optional)
+          items:
+            $ref: '#/components/schemas/DiscountDetail'
+        NetAmt:
+          type: number
+          format: double
+          description: Sales amount after discount (without exclusive tax + charges)
+        TaxAmt:
+          type: number
+          format: double
+          description: Tax amount 税额 (Exclusive)
+        ChargeAmt:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Exclusive)
+        TaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive)
+        ChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive)
+        GrossTaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive) before discount
+        GrossChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive) before discount
+        Remarks:
+          type: string
+          description: Item remark to sent to kitchen. use comma separated for multiple remarks
+        Modifiers:
+          type: array
+          description: ordered item modifier list
+          items:
+            $ref: '#/components/schemas/Modifier'
+    Modifier:
+      type: object
+      required: 
+        - ItemCode
+        - LineDesc
+        - OrderQty
+        - UnitSellPrice
+        - DiscAmt
+        - NetAmt
+      properties:
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Item Code 商品代码
+        GroupCode:
+          type: string
+          description: Modifier Group Code
+        LineDesc:
+          type: string
+          maxLength: 50
+        OrderQty:
+          type: number
+          format: double
+        UnitSellPrice:
+          type: number
+          format: double
+        DiscAmt:
+          type: number
+          format: double
+          description: Discount amount
+        DiscountDetails:
+          type: array
+          description: Discount details (optional)
+          items:
+            $ref: '#/components/schemas/DiscountDetail'
+        NetAmt:
+          type: number
+          format: double
+          description: Sales amount after discount (without exclusive tax + charges)
+        TaxAmt:
+          type: number
+          format: double
+          description: Tax amount 税额 (Exclusive)
+        ChargeAmt:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Exclusive)
+        TaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive)
+        ChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive)
+        GrossTaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive) before discount
+        GrossChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive) before discount
+        SubModifiers:
+          type: array
+          description: ordered item modifier list
+          items:
+            $ref: '#/components/schemas/SubModifier'
+          
+    SubModifier:
+      type: object
+      required: 
+        - ItemCode
+        - LineDesc
+        - OrderQty
+        - UnitSellPrice
+        - DiscAmt
+        - NetAmt
+      properties:
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Item Code 商品代码
+        GroupCode:
+          type: string
+          description: SubModifier Group Code
+        LineDesc:
+          type: string
+          maxLength: 50
+        OrderQty:
+          type: number
+          format: double
+        UnitSellPrice:
+          type: number
+          format: double
+        DiscAmt:
+          type: number
+          format: double
+          description: Discount amount
+        DiscountDetails:
+          type: array
+          description: Discount details (optional)
+          items:
+            $ref: '#/components/schemas/DiscountDetail'
+        NetAmt:
+          type: number
+          format: double
+          description: Sales amount after discount (without exclusive tax + charges)
+        TaxAmt:
+          type: number
+          format: double
+          description: Tax amount 税额 (Exclusive)
+        ChargeAmt:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Exclusive)
+        TaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive)
+        ChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive)
+        GrossTaxAmtInc:
+          type: number
+          format: double
+          description: Tax amount 税额 (Inclusive) before discount
+        GrossChargeAmtInc:
+          type: number
+          format: double
+          description: Service charge amount 服务费 (Inclusive) before discount
+          
+    OrderPayment:
+      type: object
+      required: 
+        - SubTotal
+      properties:
+        SubTotal:
+          type: number
+          format: double
+          description: Total of item NetAmt + TaxAmt + ChargeAmt
+        DeliveryAmt:
+          type: number
+          format: double
+          description: Delivery charge amount
+        AdjAmt:
+          type: number
+          format: double
+          description: Bill rounding adjustment amount
+        TenderCode:
+          type: string
+          description: Zeoniq Tender Code
+          maxLength: 25
+        RefNo1:
+          type: string
+          description: transaction id/payment ref code
+          maxLength: 50
+        RefNo2:
+          type: string
+          description: transaction id/payment ref code
+          maxLength: 50
+        PaymentAmt:
+          type: number
+          format: double
+          description: >
+            Customer pay amount
+            * PaymentAmt + PlatformFundedAmt should be SubTotal + DeliveryAmt + AdjAmt
+            * Submit Tenders if you have multiple tenders or specific TenderCode
+        PlatformFundedAmt:
+          type: number
+          format: double
+          description: >
+            Platform funded amount
+            * PaymentAmt + PlatformFundedAmt should be SubTotal + DeliveryAmt + AdjAmt
+            * Submit Tenders if you have multiple tenders or specific TenderCode
+    
+    OrderTotal:
+      type: object
+      required: 
+        - SubTotal
+      properties:
+        SubTotal:
+          type: number
+          format: double
+          description: Total of item NetAmt + TaxAmt + ChargeAmt
+        DeliveryAmt:
+          type: number
+          format: double
+          description: Delivery charge amount
+        AdjAmt:
+          type: number
+          format: double
+          description: Bill rounding adjustment amount
+        PaymentAmt:
+          type: number
+          format: double
+          description: >
+            * Total Payment Amount
+            * Submit Tenders if you have multiple tenders or specific TenderCode
+        Tenders:
+          description: for multiple tenders or specific TenderCode
+          type: array
+          items:
+            $ref: '#/components/schemas/TenderDetail'
+    
+    TenderDetail:
+      type: object
+      required: 
+            - PaymentAmt
+      properties:
+            TenderCode:
+              type: string
+              description: Zeoniq Tender Code
+              maxLength: 25
+            RefNo1:
+              type: string
+              description: transaction id/payment ref code 1
+              maxLength: 50
+            RefNo2:
+              type: string
+              description: transaction id/payment ref code 2
+              maxLength: 50
+            PaymentAmt:
+              type: number
+              format: double
+    DiscountDetail:
+      type: object
+      required:
+        - DiscCode
+      properties:
+        DiscCode:
+          type: string
+          description: Zeoniq discount code 折扣代码
+          maxLength: 15
+        SalesAmt:
+          type: number
+          format: double
+          description: Sales Amt to calculate discount 折扣的销售金额
+        DiscAmt:
+          type: number
+          format: double
+          description: Discount amount 折扣额
+        RefNo:
+          type: string
+          maxLength: 50
+          description: Reference No 折扣额
+    PushOrderStatusRequest:
+      type: object
+      required:
+        - POSId
+        - OrderNo
+        - StatusFlag
+      properties:
+        POSId:
+          type: string
+        OrderNo:
+          type: string
+        OrderRefId:
+          type: string
+        StatusFlag:
+          $ref: '#/components/schemas/OrderStatusFlag'
+        Remarks:
+          description: Remarks/Message
+          type: string
+          
+    UpdateOrderStatusRequest:
+      type: object
+      required:
+        - POSId
+        - OrderNo
+        - OrderRefId
+        - StatusFlag
+      properties:
+        POSId:
+          type: string
+        OrderNo:
+          type: string
+        OrderRefId:
+          type: string
+        StatusFlag:
+          $ref: '#/components/schemas/OrderStatusFlag'
+        Remarks:
+          description: Remarks/Message
+          type: string
+          
+    NotifyChangesRequest:
+      type: object
+      required:
+        - StoreId
+        - LocCode
+      properties:
+        StoreId:
+          type: string
+          description: Platform Store Id 平台分行代码
+        LocCode:
+          type: string
+          description: Zeoniq Outlet/Branch code 分行代码
+        NotifyChangesFlag:
+          type: string
+          description: >
+            * `MenuUpdate` - New menu update, call getmenu API to retrieve latest menu
+            
+            * `ItemBlocked` - Item Blocked/Unblocked, call getblockeditems API and reset all item Status and update the blocked item Status by ItemCode
+            
+          enum:
+                - MenuUpdate
+                - ItemBlocked
+          
+    OutletOrderResponse:
+      type: object
+      required:
+        - POSId
+        - OrderNo
+      properties:
+        POSId:
+          type: string
+          maxLength: 15
+        OrderNo:
+          type: string
+          description: POSId and Order No created in Zeoniq upon submit successfully
+          maxLength: 25
+          
+    ResponseMessage:
+      type: object
+      required:
+        - Code
+      properties:
+        Code:
+          type: string
+        Message:
+          type: string
+        ExceptionMessage:
+          type: string
+        Params:
+          type: string
+          
+    OrderStatusFlag:
+      type: string
+      example: OrderCancelled
+      description: >
+        * `Open` - New order
+        
+        * `Redeemed` - Order received in POS (From POS)
+        
+        * `Preparing` - Order sent to kitchen and preparing (From POS)
+        
+        * `PendingPickup` - Order ready to pickup (From POS/KDS)
+        
+        * `OrderCancelled` - Order cancelled (From POS)
+        
+        * `Closed` - Order closed and filfilled (From POS)
+        
+        * `Allocated` - Driver found/allocated (From API)
+        
+        * `Pickup` - Order picked up by driver (From API)
+        
+        * `CustomerCancelled` - Customer cancel order (From API)
+        
+      enum:
+            - Open
+            - Redeemed
+            - Allocated
+            - Preparing
+            - PendingPickup
+            - DeliveryCancelled
+            - Pickup
+            - Closed
+            - OrderCancelled
+            - CustomerCancelled
+    OrderMenuData:
+      type: object
+      properties:
+        LocCode:
+          type: string
+        OrderMenus:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderMenu'
+    OrderMenu:
+      type: object
+      properties:
+        Currency:
+          type: object
+          properties:
+            Code:
+              type: string
+              maxLength: 3
+              description: Currency code (follow system ISO standard)
+              example: MYR, SGD, USD, CNY etc
+            Symbol:
+              type: string
+              maxLength: 3
+              description: Currency symbol
+              example: RM, $, ¥ etc
+            Exponent:
+              type: integer
+              format: int8
+              description: Currency exponent
+        MenuSets:
+          type: array
+          items:
+            $ref: '#/components/schemas/MenuSet'
+
+    MenuSet:
+      type: object
+      required:
+        - Id
+        - Title
+      properties:
+        Id:
+          type: integer
+          format: int32
+          description: Menu set id
+        Title:
+          type: string
+          maxLength: 100
+          description: Menu set title
+        Description:
+          type: string
+          maxLength: 300
+          description: Menu set description
+        MenuTypes:
+          type: array
+          items:
+            type: string
+            maxLength: 1
+            enum:
+              - I Dine in
+              - P Pickup
+              - D Delivery
+            description: Order type
+            example: D
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sorting sequence
+        ServHours:
+          type: object
+          properties:
+            Mon:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Tue:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Wed:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Thu:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Fri:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Sat:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+            Sun:
+              type: object
+              properties:
+                PeriodType:
+                  type: string
+                  enum:
+                    - O Open 24 hours
+                    - C Close 24 hours
+                    - P Open for given periods
+                  description: Service period type
+                  example: P
+                Periods:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Period'
+                  maxItems: 3
+        MenuCatgs:
+          type: array
+          items:
+            $ref: '#/components/schemas/MenuCatg'
+
+    Period:
+      type: object
+      properties:
+        StartTime:
+          type: string
+          format: time (hh:mm)
+          example: "23:59"
+          description: Period start time
+        EndTime:
+          type: string
+          format: time (hh:mm)
+          example: "23:59"
+          description: Period end time
+
+    MenuCatg:
+      type: object
+      properties:
+        Code:
+          type: string
+          maxLength: 25
+          description: Menu category code
+        Title:
+          type: string
+          maxLength: 100
+          description: Menu category title
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sorting sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailable (greyed out)
+          description: Availability status
+          example: A
+        MenuItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/MenuItem'
+
+    MenuItem:
+      type: object
+      properties:
+        Id:
+          type: integer
+          format: int32
+          description: Menu item id
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Product item code
+        Title:
+          type: string
+          maxLength: 100
+          description: Product title
+        Description:
+          type: string
+          maxLength: 300
+          description: Product description
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sorting sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailable (greyed out)
+          description: Availability status
+          example: A
+        BasePrice:
+          type: integer
+          format: int32
+          description: Item base price
+        Thumbnail:
+          type: string
+          nullable: true
+          description: Thumbnail photo URL
+        ModifierGrps:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModifierGrp'
+
+    ModifierGrp:
+      type: object
+      properties:
+        Code:
+          type: string
+          maxLength: 25
+          description: Modifier group code
+        Title:
+          type: string
+          maxLength: 100
+          description: Modifier group title
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sorting sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailble (greyed out)
+          description: Availability status
+        MinSelect:
+          type: integer
+          format: int8
+          description: Minimum selection range
+        MaxSelect:
+          type: integer
+          format: int8
+          description: Maximum selection range
+        Modifiers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModifierItem'
+
+    ModifierItem:
+      type: object
+      properties:
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Modifier item code
+        Title:
+          type: string
+          maxLength: 100
+          description: Modifier title
+        SeqNo:
+          type: integer
+          format: int16
+          description: Modifier sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailable (greyed out)
+          description: Availability status
+        Price:
+          type: integer
+          format: int32
+          description: Modifier unit price (can be zero or negative)
+        MinSelect:
+          type: integer
+          format: int8
+          description: Minimum selection range
+        MaxSelect:
+          type: integer
+          format: int8
+          description: Maximum selection range
+        Thumbnail:
+          type: string
+          nullable: true
+          description: Thumbnail photo URL
+        SubModifierGrps:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubModifierGrp'
+
+    SubModifierGrp:
+      type: object
+      properties:
+        Code:
+          type: string
+          maxLength: 25
+          description: Sub modifier group code
+        Title:
+          type: string
+          maxLength: 100
+          description: Sub modifier group title
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sub modifier group sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailable (greyed out)
+          description: Availability status
+        MinSelect:
+          type: integer
+          format: int8
+          description: Minimum selection range
+        MaxSelect:
+          type: integer
+          format: int8
+          description: Maximum selection range
+        SubModifiers:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubModifierItem'
+
+    SubModifierItem:
+      type: object
+      properties:
+        ItemCode:
+          type: string
+          maxLength: 25
+          description: Sub modifier item code
+        Title:
+          type: string
+          maxLength: 100
+          description: Sub modifier title
+        SeqNo:
+          type: integer
+          format: int16
+          description: Sub modifier sequence
+        Status:
+          type: string
+          enum:
+            - A Available
+            - U Unavailable (greyed out)
+          description: Availability status
+        Price:
+          type: integer
+          format: int32
+          description: Sub modifier price (can be zero or negative)
+        MinSelect:
+          type: integer
+          format: int8
+          description: Minimum selection range
+        MaxSelect:
+          type: integer
+          format: int8
+          description: Maximum selection range
+        Thumbnail:
+          type: string
+          nullable: true
+          description: Thumbnail photo URL

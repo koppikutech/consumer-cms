@@ -1,0 +1,122 @@
+name: Deploy to ECS Production or Staging Environment
+
+permissions:
+  id-token: write # This is required for requesting the JWT
+  contents: read # This is required for actions/checkout
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+  ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'PROD' || 'STG' }}
+  FAMILY_NAME: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_FAMILY_NAME || vars.ECS_STG_FAMILY_NAME }}
+  TASK_ROLE_ARN: ${{ secrets.ECS_TASK_ROLE_ARN }}
+  TASK_EXECUTION_ROLE_ARN: ${{ secrets.ECS_TASK_EXECUTION_ROLE_ARN }}
+  TASK_CPU: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_TASK_CPU || vars.ECS_STG_TASK_CPU }}
+  TASK_RAM: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_TASK_RAM || vars.ECS_STG_TASK_RAM }}
+  RDS_SECRET_NAME: ${{ github.ref == 'refs/heads/main' && secrets.RDS_PRD_SECRET_NAME || secrets.RDS_STG_SECRET_NAME }}
+
+jobs:
+  deploy-staging:
+    name: Deploy Staging
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract short commit SHA
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_GITHUB_OIDC_ROLE }}
+          role-session-name: GitHubActions
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Login to AWS ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build, tag, and push Nginx image to Amazon ECR
+        id: build-nginx-image
+        uses: docker/build-push-action@v5
+        env:
+          ECR_REGISTRY: ${{ secrets.ECR_REGISTRY }}
+        with:
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          context: .
+          file: ./Dockerfile.nginx
+          tags: ${{ env.ECR_REGISTRY }}/nginx:${{ env.ENVIRONMENT }}-${{ env.SHORT_SHA }}
+          push: true
+
+      - name: Build, tag, and push Koppiku image to Amazon ECR
+        id: build-app-image
+        uses: docker/build-push-action@v5
+        env:
+          ECR_REGISTRY: ${{ secrets.ECR_REGISTRY }}
+        with:
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          context: .
+          file: ./Dockerfile.php
+          tags: ${{ env.ECR_REGISTRY }}/koppiku-app:${{ env.ENVIRONMENT }}-${{ env.SHORT_SHA }}
+          push: true
+
+      - name: Generate and replace placeholders on ECS task definition
+        run: bash ./docker/aws/generate_taskdef.sh
+
+      # Reference: https://github.com/aws-actions/amazon-ecs-render-task-definition?tab=readme-ov-file#usage
+      # Deploy web service
+      - name: Render Amazon ECS task definition for Nginx container
+        id: render-nginx-container
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ./docker/aws/ecs-task-definition.json
+          container-name: nginx
+          image: ${{ secrets.ECR_REGISTRY }}/nginx:${{ env.ENVIRONMENT }}-${{ env.SHORT_SHA }}
+
+      - name: Render Amazon ECS task definition for Koppiku Web Service Container
+        id: render-app-container
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ${{ steps.render-nginx-container.outputs.task-definition }}
+          container-name: koppiku-app
+          image: ${{ secrets.ECR_REGISTRY }}/koppiku-app:${{ env.ENVIRONMENT }}-${{ env.SHORT_SHA }}
+
+      - name: Deploy Amazon ECS task definition (web service)
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-app-container.outputs.task-definition }}
+          service: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_SERVICE || vars.ECS_STG_SERVICE }}
+          cluster: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_CLUSTER || vars.ECS_STG_CLUSTER }}
+          wait-for-service-stability: true
+
+      # Deploy cron service
+      - name: Render Amazon ECS task definition for Koppiku Cron Service Container
+        id: render-cron-container
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ./docker/aws/ecs-task-definition-cron.json
+          container-name: koppiku-cron
+          image: ${{ secrets.ECR_REGISTRY }}/koppiku-app:${{ env.ENVIRONMENT }}-${{ env.SHORT_SHA }}
+
+      - name: Deploy Amazon ECS task definition (cron)
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-cron-container.outputs.task-definition }}
+          service: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_SERVICE_CRON || vars.ECS_STG_SERVICE_CRON }}
+          cluster: ${{ github.ref == 'refs/heads/main' && vars.ECS_PRD_CLUSTER || vars.ECS_STG_CLUSTER }}
+          wait-for-service-stability: true

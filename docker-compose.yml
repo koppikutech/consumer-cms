@@ -1,0 +1,71 @@
+networks:
+  koppiku:
+    driver: bridge
+
+volumes:
+  koppiku_db:
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    container_name: koppiku-app
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8080:80"
+    networks:
+      - koppiku
+    restart: unless-stopped
+    depends_on:
+      - db
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx.local
+    container_name: koppiku-nginx
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "80:8080"
+    networks:
+      - koppiku
+    restart: unless-stopped
+    healthcheck:
+      test: curl --fail http://127.0.0.1/api/health || exit 1
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 300s
+
+  db:
+    image: mysql:8
+    container_name: koppiku-db
+    volumes:
+      - koppiku_db:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=koppiku
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_PASSWORD=toor
+    networks:
+      - koppiku
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: koppiku-phpmyadmin
+    ports:
+      - "9090:80"
+    environment:
+      - PMA_HOST=db
+      - MYSQL_ROOT_PASSWORD=toor
+    networks:
+      - koppiku
+    restart: unless-stopped
+    depends_on:
+      - db

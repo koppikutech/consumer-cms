@@ -1,0 +1,237 @@
+{
+  "LastRowVersion": "177726480",
+  "RemainingRow": 0,
+  "Result": [
+    {
+      "VchTypCode": "KP001",
+      "VchTypDesc": "Welcome Voucher 50% Off",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 50,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-10-03T04:38:12.63+00:00",
+      "LastRevDate": "2024-10-03T04:38:12.63+00:00",
+      "RowVersion": "58356711"
+    },
+    {
+      "VchTypCode": "KPK02",
+      "VchTypDesc": "Birthday Month: Free Drink",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-10-03T04:38:38.14+00:00",
+      "LastRevDate": "2024-10-03T04:38:38.14+00:00",
+      "RowVersion": "58357088"
+    },
+    {
+      "VchTypCode": "KP002",
+      "VchTypDesc": "Birthday Month: Free Drink",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-11-06T03:04:01.95+00:00",
+      "LastRevDate": "2024-11-06T03:04:01.95+00:00",
+      "RowVersion": "84315649"
+    },
+    {
+      "VchTypCode": "KPK03",
+      "VchTypDesc": "FREE 1 LARGE DRINK",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-11-08T02:31:08.45+00:00",
+      "LastRevDate": "2024-11-08T06:25:56+00:00",
+      "RowVersion": "85953722"
+    },
+    {
+      "VchTypCode": "KP003",
+      "VchTypDesc": "50% Off - Appreciation Voucher",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 50,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-12-03T07:41:07.02+00:00",
+      "LastRevDate": "2024-12-03T07:41:07.02+00:00",
+      "RowVersion": "106390046"
+    },
+    {
+      "VchTypCode": "SFAMR",
+      "VchTypDesc": "ShopeeFood AMR",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-12-03T02:47:11.16+00:00",
+      "LastRevDate": "2024-12-05T01:38:09.41+00:00",
+      "RowVersion": "107713447"
+    },
+    {
+      "VchTypCode": "SFCS",
+      "VchTypDesc": "ShopeeFood CS",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-12-03T03:58:27+00:00",
+      "LastRevDate": "2024-12-05T01:38:28.52+00:00",
+      "RowVersion": "107713652"
+    },
+    {
+      "VchTypCode": "SFML",
+      "VchTypDesc": "ShopeeFood ML",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-12-03T03:57:54.68+00:00",
+      "LastRevDate": "2024-12-05T01:38:46.07+00:00",
+      "RowVersion": "107713918"
+    },
+    {
+      "VchTypCode": "SFPB",
+      "VchTypDesc": "ShopeeFood PB",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-12-03T04:01:32.48+00:00",
+      "LastRevDate": "2024-12-05T01:39:10.02+00:00",
+      "RowVersion": "107714215"
+    },
+    {
+      "VchTypCode": "BFX10",
+      "VchTypDesc": "Daily Koppi Pass - 20 Cups",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-11-27T08:09:43.21+00:00",
+      "LastRevDate": "2024-12-24T04:00:57.62+00:00",
+      "RowVersion": "124857062"
+    },
+    {
+      "VchTypCode": "BFX5",
+      "VchTypDesc": "Daily Koppi Pass - 10 Cups",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-11-27T08:08:04.5+00:00",
+      "LastRevDate": "2024-12-24T04:01:10+00:00",
+      "RowVersion": "124857266"
+    },
+    {
+      "VchTypCode": "V001",
+      "VchTypDesc": "RM 10 Voucher",
+      "ApplyMethod": 2,
+      "ValueType": 0,
+      "DefVchValue": 10,
+      "InterfaceCode": null,
+      "CreatedDate": "2024-09-27T07:50:57.44+00:00",
+      "LastRevDate": "2025-01-03T06:05:26.32+00:00",
+      "RowVersion": "134995889"
+    },
+    {
+      "VchTypCode": "DKA07",
+      "VchTypDesc": "Daily Koppi - Americano - 7 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:04:57.51+00:00",
+      "LastRevDate": "2025-02-20T10:04:57.51+00:00",
+      "RowVersion": "177720341"
+    },
+    {
+      "VchTypCode": "DKA14",
+      "VchTypDesc": "Daily Koppi - Americano - 14 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:05:46.84+00:00",
+      "LastRevDate": "2025-02-20T10:05:46.84+00:00",
+      "RowVersion": "177721028"
+    },
+    {
+      "VchTypCode": "DKA30",
+      "VchTypDesc": "Daily Koppi - Americano - 30 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:06:34.48+00:00",
+      "LastRevDate": "2025-02-20T10:06:34.48+00:00",
+      "RowVersion": "177722127"
+    },
+    {
+      "VchTypCode": "DKL07",
+      "VchTypDesc": "Daily Koppi - Latte - 7 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:07:05.79+00:00",
+      "LastRevDate": "2025-02-20T10:07:05.79+00:00",
+      "RowVersion": "177723208"
+    },
+    {
+      "VchTypCode": "DKL14",
+      "VchTypDesc": "Daily Koppi - Latte - 14 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:07:37.91+00:00",
+      "LastRevDate": "2025-02-20T10:07:37.91+00:00",
+      "RowVersion": "177723935"
+    },
+    {
+      "VchTypCode": "DKL30",
+      "VchTypDesc": "Daily Koppi - Latte - 30 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:08:13.19+00:00",
+      "LastRevDate": "2025-02-20T10:08:13.19+00:00",
+      "RowVersion": "177724564"
+    },
+    {
+      "VchTypCode": "DKS07",
+      "VchTypDesc": "Daily Koppi - Signature - 7 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:08:44.75+00:00",
+      "LastRevDate": "2025-02-20T10:08:44.75+00:00",
+      "RowVersion": "177725285"
+    },
+    {
+      "VchTypCode": "DKS14",
+      "VchTypDesc": "Daily Koppi - Signature - 14 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:09:10.89+00:00",
+      "LastRevDate": "2025-02-20T10:09:10.89+00:00",
+      "RowVersion": "177725806"
+    },
+    {
+      "VchTypCode": "DKS30",
+      "VchTypDesc": "Daily Koppi - Signature - 30 Drinks",
+      "ApplyMethod": 2,
+      "ValueType": 1,
+      "DefVchValue": 100,
+      "InterfaceCode": null,
+      "CreatedDate": "2025-02-20T10:09:45.84+00:00",
+      "LastRevDate": "2025-02-20T10:09:45.84+00:00",
+      "RowVersion": "177726480"
+    }
+  ]
+}
