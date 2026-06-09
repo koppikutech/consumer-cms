@@ -45,7 +45,9 @@ class RazorpayController extends Controller
                 'customer_name' => 'sometimes|string',
                 'customer_email' => 'sometimes|email',
                 'customer_phone' => 'required|string',
-                'notes' => 'sometimes|array'
+                'notes' => 'sometimes|array',
+                'room_service_spot_id' => 'sometimes|nullable|exists:room_service_spots,id',
+                'room_service_time'    => 'sometimes|nullable|date_format:Y-m-d H:i:s',
             ]);
 
             $mobile_no = substr($validated['customer_phone'], 3);
@@ -623,7 +625,13 @@ class RazorpayController extends Controller
         
     }
 
-    public function processZeoniqSubmitOrder($customer, $paymentId, $razorpayOrderId = null) {
+    public function processZeoniqSubmitOrder(
+        $customer,
+        $paymentId,
+        $razorpayOrderId = null,
+        $roomServiceSpotId = null,
+        $roomServiceTime = null
+    ) {
         $existingOrder = \App\Models\Order::where('razorpay_ref_id', $paymentId)->first();
         if ($existingOrder) {
             Log::info('Skipping Zeoniq submit because order already exists for payment', [
@@ -647,7 +655,10 @@ class RazorpayController extends Controller
             "SalesMode" => "S",
             "StatusFlag" => "Open",
             "OrderTime" => now()->setTimezone('Asia/Kuala_Lumpur')->format('Y-m-d\TH:i'),
-            "ReqTime" => now()->addMinutes(10)->setTimezone('Asia/Kuala_Lumpur')->format('Y-m-d\TH:i'),
+            "ReqTime" => $roomServiceTime
+                ? \Carbon\Carbon::parse($roomServiceTime)->setTimezone('Asia/Kuala_Lumpur')->format('Y-m-d\TH:i')
+                : now()->addMinutes(10)->setTimezone('Asia/Kuala_Lumpur')->format('Y-m-d\TH:i'),
+            "RoomServiceSpotId" => $roomServiceSpotId,
             "Customer" => [
                 "CustName" => $customer->first_name ?? '' . ' ' . $customer->last_name ?? '',
                 "MobileNo" => $customer->mobile_no ?? '',
@@ -811,6 +822,8 @@ class RazorpayController extends Controller
                 'customer_phone' => 'sometimes|string',
                 // 'notes' => 'sometimes|array',
                 // 'redeem_id' => 'required|string'
+                'room_service_spot_id' => 'sometimes|nullable|exists:room_service_spots,id',
+                'room_service_time'    => 'sometimes|nullable|date_format:Y-m-d H:i:s',
             ]);
 
 
@@ -903,7 +916,13 @@ class RazorpayController extends Controller
 
             // Process Zeoniq order
             Log::info('Processing Zeoniq Submit Order for Free Order..');
-            $zeoniqResponse_orderRefId = $this->processZeoniqSubmitOrder($customer, $transactionId);
+            $zeoniqResponse_orderRefId = $this->processZeoniqSubmitOrder(
+                $customer,
+                $transactionId,
+                null,
+                $validated['room_service_spot_id'] ?? null,
+                $validated['room_service_time'] ?? null
+            );
             Log::info('Zeoniq Response for Free Order..');
             Log::info($zeoniqResponse_orderRefId);
             Log::info($transaction);

@@ -30,7 +30,9 @@ class RazorpayService
                 'customer_name' => $data['customer_name'] ?? null,
                 'customer_email' => $data['customer_email'] ?? null,
                 'customer_phone' => $data['customer_phone'] ?? null,
-                'status' => 'pending'
+                'status' => 'pending',
+                'room_service_spot_id' => $data['room_service_spot_id'] ?? null,
+                'room_service_time' => $data['room_service_time'] ?? null,
             ]);
 
             $payload = [

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Class Location
@@ -61,7 +62,9 @@ class Location extends Model
         'suspend_online_flag',
         'blk_order_type_list',
         'hide_go_flag',
-        'row_version'
+        'row_version',
+        'room_service_enabled',
+        'room_service_hours',
     ];
 
     protected $casts = [
@@ -70,7 +73,9 @@ class Location extends Model
         'is_active' => 'boolean',
         'suspend_online_flag' => 'boolean',
         'hide_go_flag' => 'boolean',
-        'stock_start_date' => 'datetime'
+        'stock_start_date' => 'datetime',
+        'room_service_enabled' => 'boolean',
+        'room_service_hours' => 'array',
     ];
 
     /**
@@ -169,6 +174,11 @@ class Location extends Model
     public function serviceHours()
     {
         return $this->hasOne(LocationServiceHour::class, 'location_id', 'id');
+    }
+
+    public function roomServiceSpots(): HasMany
+    {
+        return $this->hasMany(RoomServiceSpot::class, 'location_id');
     }
 
     //check service hours if closed
@@ -298,6 +308,55 @@ class Location extends Model
         }
         
         return $status;
+    }
+
+    /**
+     * Returns the room_service block for API responses.
+     * available_hours is pre-filtered to hours that are both toggled ON
+     * and fall within today's service hours.
+     */
+    public function getRoomServiceData(): array
+    {
+        if (!$this->room_service_enabled) {
+            return [
+                'enabled'         => false,
+                'available_hours' => [],
+                'spots'           => [],
+            ];
+        }
+
+        $serviceStatus = $this->getServiceStatus();
+        if (!$serviceStatus['open_time'] || !$serviceStatus['close_time']) {
+            return ['enabled' => true, 'available_hours' => [], 'spots' => []];
+        }
+        $openHour  = (int) explode(':', $serviceStatus['open_time'])[0];
+        $closeHour = (int) explode(':', $serviceStatus['close_time'])[0];
+        $configuredHours = $this->room_service_hours ?? [];
+
+        $availableHours = [];
+        for ($h = $openHour; $h < $closeHour; $h++) {
+            if (!empty($configuredHours[(string)$h])) {
+                $availableHours[] = $h;
+            }
+        }
+
+        $spots = $this->roomServiceSpots()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn($s) => [
+                'id'          => $s->id,
+                'name'        => $s->name,
+                'description' => $s->description,
+            ])
+            ->values()
+            ->toArray();
+
+        return [
+            'enabled'         => true,
+            'available_hours' => $availableHours,
+            'spots'           => $spots,
+        ];
     }
 
     public function scopeSearch($query, $search)

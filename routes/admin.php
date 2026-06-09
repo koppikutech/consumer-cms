@@ -144,6 +144,32 @@ Route::get('/locations-api/queue-status',
 );
 /* locations */
 
+/* room service */
+Route::get('/locations/{id}/room-service',
+    ['as' => 'admin.locations.room-service.show',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@show']);
+
+Route::post('/locations/{id}/room-service',
+    ['as' => 'admin.locations.room-service.update',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@update']);
+
+Route::post('/locations/{id}/room-service/spots',
+    ['as' => 'admin.locations.room-service.spots.store',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@storeSpot']);
+
+Route::put('/locations/{id}/room-service/spots/{spotId}',
+    ['as' => 'admin.locations.room-service.spots.update',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@updateSpot']);
+
+Route::delete('/locations/{id}/room-service/spots/{spotId}',
+    ['as' => 'admin.locations.room-service.spots.destroy',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@destroySpot']);
+
+Route::post('/locations/{id}/room-service/spots/reorder',
+    ['as' => 'admin.locations.room-service.spots.reorder',
+     'uses' => '\App\Http\Controllers\LocationRoomServiceController@reorderSpots']);
+/* end room service */
+
 /* customers */
 Route::resource('/customers', 'CustomerController', [
     'as' => 'admin'

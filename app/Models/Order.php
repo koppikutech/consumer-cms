@@ -38,7 +38,8 @@ class Order extends Model
         'total_amount',
         'zeoniq_response',
         'zeoniq_ref_id',
-        'razorpay_ref_id'
+        'razorpay_ref_id',
+        'room_service_spot_id',
     ];
     
     protected $casts = [

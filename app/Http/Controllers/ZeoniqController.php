@@ -734,7 +734,8 @@ class ZeoniqController extends Controller
                         'latitude' => $nearestLocation['location']->latitude,
                         'longitude' => $nearestLocation['location']->longitude
                     ],
-                    'service_hours'=>$service_hours
+                    'service_hours'=>$service_hours,
+                    'room_service' => $location->getRoomServiceData()
                 ],
                 'menu' => $processedMenu,
                 'menu_source' => empty($menu['OrderMenus'][0]['MenuSets']) ? 'N/A' : $nearestLocation['location']->loc_code
@@ -2100,9 +2101,10 @@ class ZeoniqController extends Controller
                 //'Customer.Email' => 'nullable|string',
                 'Customer.Address1' => 'required_if:OrderTypeCode,D|string',
                 'Customer.AddCity' => 'required_if:OrderTypeCode,D|string',
-                'Customer.AddPostal' => 'required_if:OrderTypeCode,D|string'
+                'Customer.AddPostal' => 'required_if:OrderTypeCode,D|string',
+                'RoomServiceSpotId' => 'sometimes|nullable|exists:room_service_spots,id',
             ]);
-            
+
             $customer = Customer::where('id', $request->user_id)->first();
             $currentOutletId = $customer->current_loc_code;
             $current_loc = $customer->currentLocation;
@@ -2259,6 +2261,7 @@ class ZeoniqController extends Controller
                         'total_amount' => $orderTotal, // Use orderTotal directly (already includes tax)
                         'zeoniq_response' => $response,
                         'razorpay_ref_id' => $request->RazorpayRefId,
+                        'room_service_spot_id' => $request->input('RoomServiceSpotId'),
                     ]
                 );
 
@@ -2801,7 +2804,8 @@ class ZeoniqController extends Controller
                         'latitude' => (float)$outlet->latitude,
                         'longitude' => (float)$outlet->longitude
                     ],
-                    'service_hours'=>$service_hours
+                    'service_hours'=>$service_hours,
+                    'room_service' => $location->getRoomServiceData()
                 ],
                 'menu' => $processedMenu,
                 'operating_hours' => $menu['OrderMenus'][0]['MenuSets'][0]['ServHours'],

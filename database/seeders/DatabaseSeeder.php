@@ -42,5 +42,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(TestCustomersSeeder::class);
+        $this->call(RoomServiceSeeder::class);
     }
 }

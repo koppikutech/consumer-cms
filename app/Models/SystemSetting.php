@@ -25,5 +25,6 @@ class SystemSetting extends Model
         'code',
         'name',
         'value',
+        'type',
     ];
 }

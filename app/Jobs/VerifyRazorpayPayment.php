@@ -190,7 +190,13 @@ class VerifyRazorpayPayment implements ShouldQueue
                     'existing_order_id' => $existingOrder->id,
                 ]));
             } else {
-                $zeoniqResponse_orderRefId = $razorpayController->processZeoniqSubmitOrder($customer, $paymentId, $orderId);
+                $zeoniqResponse_orderRefId = $razorpayController->processZeoniqSubmitOrder(
+                    $customer,
+                    $paymentId,
+                    $orderId,
+                    $transaction->room_service_spot_id,
+                    $transaction->room_service_time
+                );
             }
             
             // Check if the response is a JsonResponse (error case)

@@ -24,6 +24,12 @@
                                    class="btn btn-default"
                                    data-original-title="Edit"><i class="fa fa-pencil"></i> Edit</a>
                             @endif
+                            @if (auth()->user()->can('Update Location'))
+                                <a href="{{ route('admin.locations.room-service.show', $location->id) }}"
+                                   class="btn btn-default">
+                                    <i class="fa fa-bell"></i> Room Service
+                                </a>
+                            @endif
                             @if (auth()->user()->can('Delete Location'))
                                 <a href="javascript:void(0)" data-toggle="tooltip"
                                    title=""

@@ -19,7 +19,9 @@ class Transaction extends Model
         'order_response_id',
         'payment_response_id',
         'order_response_json',
-        'payment_response_json'
+        'payment_response_json',
+        'room_service_spot_id',
+        'room_service_time',
     ];
 
     protected $casts = [
